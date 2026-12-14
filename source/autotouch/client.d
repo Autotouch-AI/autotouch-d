@@ -178,7 +178,7 @@ Transport defaultTransport(int timeoutMs = DEFAULT_TIMEOUT_MS) {
             http.onSend = (void[] buf) {
                 const size_t n = remaining.length < buf.length ? remaining.length : buf.length;
                 if (n > 0) {
-                    buf[0 .. n] = remaining[0 .. n];
+                    (cast(ubyte[]) buf)[0 .. n] = remaining[0 .. n];
                     remaining = remaining[n .. $];
                 }
                 return n;
