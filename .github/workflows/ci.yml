@@ -21,7 +21,7 @@ jobs:
       - name: Setup D compiler and DUB
         uses: dlang-community/setup-dlang@v1
         with:
-          compiler: dmd
+          compiler: dmd-latest
 
       - name: Run DUB unit tests
         run: dub test
