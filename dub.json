@@ -1,0 +1,17 @@
+{
+    "name": "autotouch",
+    "description": "Official D client SDK for the Autotouch AI REST API",
+    "authors": [
+        "Autotouch AI"
+    ],
+    "copyright": "Copyright © 2026 Autotouch AI",
+    "license": "MIT",
+    "homepage": "https://www.autotouch.ai",
+    "targetType": "library",
+    "libs-posix": [
+        "curl"
+    ],
+    "libs-windows": [
+        "curl"
+    ]
+}

@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ensure libcurl development headers are installed
+        run: |
+          if ! dpkg -s libcurl4-openssl-dev >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y libcurl4-openssl-dev
+          fi
+
+      - name: Setup D compiler and DUB
+        uses: dlang-community/setup-dlang@v1
+        with:
+          compiler: dmd
+
+      - name: Run DUB unit tests
+        run: dub test
+
+      - name: Build DUB library
+        run: dub build
